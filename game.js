@@ -96,7 +96,8 @@ async function loadAssets() {
     ainhoa: 'assets/ainhoa.png',
     campo: 'assets/campo.jpg',
     vamos: ['assets/vamos1.png','assets/vamos2.png','assets/vamos3.png',
-            'assets/vamos4.png','assets/vamos5.png','assets/vamos6.png'],
+            'assets/vamos4.png','assets/vamos5.png','assets/vamos6.png',
+            'assets/vamos7.png','assets/vamos8.png'],
   };
   assets.ainhoa = await loadImage(sources.ainhoa);
   assets.campo = await loadImage(sources.campo);
