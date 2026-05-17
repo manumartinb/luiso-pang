@@ -1,5 +1,5 @@
 // =============================================================================
-// LUISO PANG - vanilla JS Canvas game
+// AINHOA PANG - vanilla JS Canvas game
 // =============================================================================
 
 // ---------- Constants ----------
@@ -43,14 +43,14 @@ const FRIEND_LINES = [
 
 const GAMEOVER_LINES = [
   'Caido en combate. Toca cervecita.',
-  'Luiso necesita un viaje a la playa.',
+  'Ainhoa necesita un viaje a la playa.',
   'Mision fallida, soldado. Reportate al cuartel.',
   'Esto solo se cura con tapas.',
   'Que viene el coronel... y te ha visto.',
 ];
 
 const WIN_LINES = [
-  'Mision cumplida, capitan Luiso!',
+  'Mision cumplida, capitana Ainhoa!',
   'Toda la peña te invita a una caña.',
   'Esto hay que celebrarlo en el bar.',
 ];
@@ -73,7 +73,7 @@ let balls = [];
 let popups = [];                // floating speech bubbles + text
 let currentLevel = 0;
 let score = 0;
-let bestScore = parseInt(localStorage.getItem('luiso-pang-best') || '0', 10) || 0;
+let bestScore = parseInt(localStorage.getItem('ainhoa-pang-best') || '0', 10) || 0;
 let levelTransitionTimer = 0;
 let currentGameOverLine = '';
 let currentWinLine = '';
@@ -93,12 +93,12 @@ function loadImage(src) {
 
 async function loadAssets() {
   const sources = {
-    luiso: 'assets/luiso.png',
+    ainhoa: 'assets/ainhoa.png',
     campo: 'assets/campo.jpg',
     vamos: ['assets/vamos1.png','assets/vamos2.png','assets/vamos3.png',
             'assets/vamos4.png','assets/vamos5.png','assets/vamos6.png'],
   };
-  assets.luiso = await loadImage(sources.luiso);
+  assets.ainhoa = await loadImage(sources.ainhoa);
   assets.campo = await loadImage(sources.campo);
   assets.vamos = await Promise.all(sources.vamos.map(loadImage));
   assetsLoaded = true;
@@ -106,7 +106,7 @@ async function loadAssets() {
 
 // ---------- Player ----------
 function createPlayer() {
-  // Luiso sprite is 174x181. Render at logical 90x94 to fit gameplay.
+  // Ainhoa sprite. Render at logical 90x94 to fit gameplay.
   const w = 90, h = 94;
   return {
     x: W / 2 - w / 2,
@@ -144,7 +144,7 @@ function drawPlayer() {
   ctx.save();
   ctx.translate(player.x + player.w / 2, player.y + player.h / 2 + bobY);
   ctx.scale(player.facing, 1);
-  ctx.drawImage(assets.luiso, -player.w / 2, -player.h / 2, player.w, player.h);
+  ctx.drawImage(assets.ainhoa, -player.w / 2, -player.h / 2, player.w, player.h);
   ctx.restore();
 }
 
@@ -309,7 +309,7 @@ function checkCollisions() {
           currentGameOverLine = GAMEOVER_LINES[Math.floor(Math.random() * GAMEOVER_LINES.length)];
           if (score > bestScore) {
             bestScore = score;
-            localStorage.setItem('luiso-pang-best', String(bestScore));
+            localStorage.setItem('ainhoa-pang-best', String(bestScore));
           }
         }
         break;
@@ -400,7 +400,7 @@ function checkLevelComplete(dt) {
       currentWinLine = WIN_LINES[Math.floor(Math.random() * WIN_LINES.length)];
       if (score > bestScore) {
         bestScore = score;
-        localStorage.setItem('luiso-pang-best', String(bestScore));
+        localStorage.setItem('ainhoa-pang-best', String(bestScore));
       }
     } else {
       gameState = STATES.LEVEL_TRANSITION;
@@ -493,13 +493,13 @@ function drawOverlay(title, lines, ctaLine) {
 
   ctx.textAlign = 'center';
 
-  // Big Luiso sprite as mascot, centered. Original is 174x181 so cap at 1.9x of player size to avoid blur.
-  if (assets.luiso) {
+  // Big Ainhoa sprite as mascot, centered. Cap at 1.9x of player size to avoid blur.
+  if (assets.ainhoa) {
     const lw = player.w * 1.9;
     const lh = player.h * 1.9;
     ctx.save();
     ctx.translate(W / 2, H / 2 - 70);
-    ctx.drawImage(assets.luiso, -lw / 2, -lh / 2, lw, lh);
+    ctx.drawImage(assets.ainhoa, -lw / 2, -lh / 2, lw, lh);
     ctx.restore();
   }
 
@@ -577,7 +577,7 @@ function render() {
 
   switch (gameState) {
     case STATES.MENU:
-      drawOverlay('LUISO PANG', [
+      drawOverlay('AINHOA PANG', [
         'Reventa todas las pelotas antes de que te toquen.',
         'Una pelota grande se divide en dos. Y otra vez.',
       ], 'Pulsa ESPACIO o toca pantalla para empezar');

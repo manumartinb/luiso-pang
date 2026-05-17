@@ -1,8 +1,8 @@
-# Luiso PANG
+# Ainhoa PANG
 
-Clasico arcade PANG en el navegador. Luiso (militar de elite, gracioso, le gusta
-la cervecita) tiene que reventar las pelotas que rebotan antes de que le toquen.
-Juega ya en https://manumartinb.github.io/luiso-pang/
+Clasico arcade PANG en el navegador. Ainhoa (soldado de elite, valiente y con
+estilo) tiene que reventar las pelotas que rebotan antes de que le toquen.
+Juega ya en https://manumartinb.github.io/ainhoa-pang/
 
 ## Controles
 
@@ -43,8 +43,8 @@ El best score se guarda en localStorage del navegador.
 
 ## Creditos
 
-- Concepto + sprite Luiso: el propio Luiso (foto recortada original).
-- Bocadillos vamos1-6.png: assets originales del repo viejo `luiso-salvation` (2023).
+- Concepto + sprite Ainhoa: arte final del personaje (finalainhoa.png).
+- Bocadillos vamos1-6.png: assets heredados de un repo propio antiguo (2023).
 - Codigo del juego: rehecho desde cero en 2026.
 
 ## Licencia
