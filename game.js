@@ -99,9 +99,12 @@ async function loadAssets() {
             'assets/vamos4.png','assets/vamos5.png','assets/vamos6.png',
             'assets/vamos7.png','assets/vamos8.png'],
   };
-  assets.ainhoa = await loadImage(sources.ainhoa);
-  assets.campo = await loadImage(sources.campo);
-  assets.vamos = await Promise.all(sources.vamos.map(loadImage));
+  // Cache-busting: fuerza al navegador a bajar los assets nuevos (evita que
+  // se queden bocadillos/sprite antiguos en cache). Subir V al cambiar assets.
+  const V = '?v=20260517b';
+  assets.ainhoa = await loadImage(sources.ainhoa + V);
+  assets.campo = await loadImage(sources.campo + V);
+  assets.vamos = await Promise.all(sources.vamos.map(s => loadImage(s + V)));
   assetsLoaded = true;
 }
 
